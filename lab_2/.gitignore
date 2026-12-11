@@ -7,3 +7,9 @@ __pycache__/
 my_output.txt
 data/measurements_*.txt
 lab_1/
+
+output_100k.txt
+output.txt
+
+data/*.out
+data/*.csv

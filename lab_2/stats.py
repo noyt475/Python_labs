@@ -1,4 +1,5 @@
 class StationStats:
+    __slots__ = ('_min', '_max', '_sum', '_count') 
     def __init__(self) -> None:
         self._min = float('inf')
         self._max = float('-inf')
@@ -6,7 +7,6 @@ class StationStats:
         self._count = 0
 
     def update(self, value: float) -> None:
-        """Учёт очередного измерения."""
         if value < self._min:
             self._min = value
         if value > self._max:
@@ -15,7 +15,6 @@ class StationStats:
         self._count += 1
 
     def merge(self, other: "StationStats") -> None:
-        """Объединение со статистикой другого объекта."""
         if other._count == 0:
             return
         if other._min < self._min:

@@ -1,6 +1,8 @@
 import sys
 from stats import StationStats
 
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print("Ошибка: не указан путь к файлу.", file=sys.stderr)
@@ -21,10 +23,11 @@ def main() -> None:
                 station, temp_str = line.rsplit(";", 1)
                 temp = float(temp_str)
 
-                if station not in stats:
-                    stats[station] = StationStats()
-                
-                stats[station].update(temp)
+                st = stats.get(station)
+                if st is None:
+                    st = StationStats()
+                    stats[station] = st
+                st.update(temp)
                 
     except FileNotFoundError:
         print(f"Ошибка: файл '{file_path}' не найден.", file=sys.stderr)
@@ -34,7 +37,6 @@ def main() -> None:
     results = []
 
     for station in sorted_stations:
-        # Метод __repr__ вернет нам готовую строку min;mean;max
         results.append(f"{station};{stats[station]!r}")
 
     if output_path:
