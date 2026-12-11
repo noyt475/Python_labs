@@ -1,4 +1,5 @@
 import sys
+from stats import StationStats
 
 def main() -> None:
     if len(sys.argv) < 2:
@@ -21,14 +22,10 @@ def main() -> None:
                 temp = float(temp_str)
 
                 if station not in stats:
-                    stats[station] = [temp, temp, temp, 1]
-                else:
-                    if temp < stats[station][0]:
-                        stats[station][0] = temp
-                    if temp > stats[station][1]:
-                        stats[station][1] = temp
-                    stats[station][2] += temp
-                    stats[station][3] += 1
+                    stats[station] = StationStats()
+                
+                stats[station].update(temp)
+                
     except FileNotFoundError:
         print(f"Ошибка: файл '{file_path}' не найден.", file=sys.stderr)
         sys.exit(1) 
@@ -37,9 +34,8 @@ def main() -> None:
     results = []
 
     for station in sorted_stations:
-        min_temp, max_temp, total_temp, count = stats[station]
-        mean_temp = total_temp / count
-        results.append(f"{station};{min_temp:.1f};{mean_temp:.1f};{max_temp:.1f}")
+        # Метод __repr__ вернет нам готовую строку min;mean;max
+        results.append(f"{station};{stats[station]!r}")
 
     if output_path:
         with open(output_path, "w", encoding="utf-8") as f:
