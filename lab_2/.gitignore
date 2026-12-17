@@ -13,3 +13,13 @@ output.txt
 
 data/*.out
 data/*.csv
+
+data/measurements_*.txt
+data/measurements_*.out
+
+output*.txt
+output*.out
+eoutput*.txt
+eoutput*.out
+
+main_lab1.py

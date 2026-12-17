@@ -1,3 +1,4 @@
+
 class StationStats:
     __slots__ = ('_min', '_max', '_sum', '_count') 
     def __init__(self) -> None:
@@ -5,7 +6,7 @@ class StationStats:
         self._max = float('-inf')
         self._sum = 0.0
         self._count = 0
-
+   
     def update(self, value: float) -> None:
         if value < self._min:
             self._min = value

@@ -1,8 +1,6 @@
 import sys
 from stats import StationStats
 
-
-
 def main() -> None:
     if len(sys.argv) < 2:
         print("Ошибка: не указан путь к файлу.", file=sys.stderr)
@@ -16,15 +14,13 @@ def main() -> None:
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             for line in file:
-                line = line.strip()
-                if not line:
-                    continue
-
-                station, temp_str = line.rsplit(";", 1)
+                #station, temp_str = line.rsplit(";", 1)
+                station, _, temp_str = line.partition(";")
                 temp = float(temp_str)
 
-                st = stats.get(station)
-                if st is None:
+                try:
+                    st = stats[station]
+                except KeyError:
                     st = StationStats()
                     stats[station] = st
                 st.update(temp)
