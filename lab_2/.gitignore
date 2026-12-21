@@ -12,7 +12,7 @@ output_100k.txt
 output.txt
 
 data/*.out
-data/*.csv
+
 
 data/measurements_*.txt
 data/measurements_*.out

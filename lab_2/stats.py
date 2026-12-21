@@ -4,7 +4,7 @@ class StationStats:
     def __init__(self) -> None:
         self._min = float('inf')
         self._max = float('-inf')
-        self._sum = 0.0
+        self._sum = 0
         self._count = 0
    
     def update(self, value: float) -> None:
@@ -12,7 +12,7 @@ class StationStats:
             self._min = value
         if value > self._max:
             self._max = value
-        self._sum += value
+        self._sum += round(value * 10)
         self._count += 1
 
     def merge(self, other: "StationStats") -> None:
@@ -35,7 +35,20 @@ class StationStats:
 
     @property
     def mean(self) -> float:
-        return self._sum / self._count if self._count > 0 else 0.0
+        if self._count == 0:
+            return 0.0
+
+        total = abs(self._sum)
+        result = total // self._count
+        remainder = total % self._count
+
+        if remainder * 2 >= self._count:
+            result += 1
+
+        if self._sum < 0:
+            result = -result
+
+        return result / 10
 
     @property
     def count(self) -> int:
